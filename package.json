@@ -4,6 +4,7 @@
   "description": "",
   "author": "Harrison Ng",
   "scripts": {
+    "build": "node scripts/build.cjs",
     "test": "jasmine ./spec/*.js"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "babel-core": "^6.26.3",
-    "babel-preset-env": "^1.7.0"
+    "babel-preset-env": "^1.7.0",
+    "esbuild": "0.25.12"
   }
 }
