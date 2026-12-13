@@ -1,73 +1,25 @@
 import * as React from "react";
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components";
 
-export const size = 60;
-export const margin = 10;
-
-const WrapperBox = styled.div`
-  width: ${size}px;
-  height: ${size}px;
+const Disc = styled.span`
   display: block;
-  margin-bottom: ${margin}px;
-  margin-top: 3px;
-  text-align: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background-color: #ced0fb;
-  transition: all 1s ease-in-out;
-  z-index: 2;
+  background: ${props => ["#102c2e", "#ed805d", "#f3cc69"][props.player]};
+  box-shadow: ${props => props.player ? "inset 0 -4px 0 #00000018, 0 2px 3px #00000020" : "inset 0 3px 5px #00000040"};
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border: 2px solid ${props => props.player === 2 ? "#183b3a30" : "transparent"};
+    border-radius: 50%;
+  }
 `;
 
-const BoxKeyframe = keyframes`
-  0% {
-    transform: translateY(-${(size + margin * 2) * 6}px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-`;
-
-const PlayerOneBox = styled(WrapperBox)`
-  background-color: #ff0000;
-  animation: 1s ease-out 0s 1 ${BoxKeyframe};
-  z-index: 0;
-`;
-
-const PlayerTwoBox = styled(WrapperBox)`
-  background-color: #000000;
-  animation: 1s ease-out 0s 1 ${BoxKeyframe};
-  z-index: 0;
-`;
-
-export class Box extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { moveToPosition: false };
-    this.onClickHandler = this.onClickHandler.bind(this);
-  }
-
-  render() {
-    if (this.props.player == 1) {
-      return (
-        <PlayerOneBox
-          onClick={this.onClickHandler}
-          moveToPosition={this.state.moveToPosition}
-        />
-      );
-    }
-
-    if (this.props.player == 2) {
-      return (
-        <PlayerTwoBox
-          onClick={this.onClickHandler}
-          moveToPosition={this.state.moveToPosition}
-        />
-      );
-    }
-
-    return <WrapperBox onClick={this.onClickHandler} moveToPosition={true} />;
-  }
-
-  onClickHandler() {
-    this.props.onClick();
-  }
+export function Box({ player }) {
+  return <Disc player={player} data-player={player} aria-hidden="true" />;
 }

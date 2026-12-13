@@ -1,15 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b3a">
+  <meta name="description" content="Play Connect Four instantly with a friend. A free two-player game with touch and keyboard controls.">
   <title>Connect Four</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      background-color:#ced0fb;
+      margin: 0;
+      padding: 0 12px;
+      background: #f8f7f2;
+      color: #183b3a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+    button, input { font: inherit; }
   </style>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">Loading Connect Four…</div>
+  <noscript>Connect Four needs JavaScript to play. Enable it and reload this page.</noscript>
   <script src="index.jsx"></script>
 </body>
 </html>

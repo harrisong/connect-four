@@ -2,33 +2,36 @@ class ConnectFour {
   constructor(rows, columns) {
     this.rows = rows;
     this.columns = columns;
+    this.reset();
+  }
+
+  reset() {
     this.board = [];
 
-    for (let i = 0; i < rows; i++) {
+    for (let i = 0; i < this.rows; i++) {
       this.board[i] = [];
 
-      for (let j = 0; j < columns; j++) {
+      for (let j = 0; j < this.columns; j++) {
         this.board[i][j] = 0;
       }
     }
-
-    // this.board = [
-    // [2, 0, 0, 0, 0, 0, 0],
-    // [0, 2, 0, 0, 0, 0, 0],
-    // [0, 0, 1, 0, 0, 0, 0],
-    // [0, 0, 0, 1, 0, 0, 0],
-    // [0, 0, 0, 0, 1, 0, 0],
-    // [0, 0, 0, 0, 1, 1, 0]
-    // ];
   }
 
   setPlayer(i, j, playerNumber) {
+    if (!Number.isInteger(j) || j < 0 || j >= this.columns ||
+        ![1, 2].includes(playerNumber) || this.checkHasWinner()) return false;
+
     for (let i = this.rows - 1; i >= 0; i--) {
-      if (this.board[i][j] == 0 && playerNumber != null) {
+      if (this.board[i][j] === 0) {
         this.board[i][j] = playerNumber;
         return true;
       }
     }
+    return false;
+  }
+
+  isDraw() {
+    return this.board.every(row => row.every(player => player !== 0)) && !this.checkHasWinner();
   }
 
   coordinatesWithinRange(i, j) {
@@ -73,4 +76,4 @@ class ConnectFour {
 }
 
 const connectFour = new ConnectFour(6, 7);
-module.exports = { connectFour };
+module.exports = { ConnectFour, connectFour };
